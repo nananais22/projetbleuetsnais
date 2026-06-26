@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BLEUetS — Naïs</title>
+<style>
+  /* Champagne & Limousines via CDN fallback to similar elegant serif */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root {
+    --bg:          #06101a;
+    --surface:     #0c1c2b;
+    --surface2:    #102236;
+    --border:      rgba(160,210,240,0.10);
+    --border2:     rgba(160,210,240,0.18);
+    --text:        #ddeef8;
+    --muted:       #6a90a8;
+    --accent:      #7ec8e3;
+    --accent2:     #b8dfe8;
+    --silver:      #c8d8e4;
+    --silver2:     #e8f0f6;
+    --green:       #7bbfa0;
+    --success:     #7bbfa0;
+    --success-dim: rgba(123,191,160,0.12);
+    --warn:        #d4b86a;
+    --warn-dim:    rgba(212,184,106,0.12);
+    --danger:      #d06b7a;
+    --danger-dim:  rgba(208,107,122,0.12);
+    --accent-dim:  rgba(126,200,227,0.12);
+    --insta:       #c96bbf;
+    --insta-dim:   rgba(201,107,191,0.12);
+    --tiktok:      #5ac8c8;
+    --tiktok-dim:  rgba(90,200,200,0.12);
+    --radius: 10px;
+    --font: 'EB Garamond', 'Playfair Display', Georgia, serif;
+    --display: 'Playfair Display', 'EB Garamond', Georgia, serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.65; overflow-x: hidden; }
+
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(200,220,240,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 34% 7%,  rgba(180,230,255,0.25) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 22%, rgba(220,240,255,0.30) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 11%, rgba(200,220,240,0.20) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 5%,  rgba(180,230,255,0.28) 0%, transparent 100%),
+      radial-gradient(1px 1px at 23% 42%, rgba(200,220,240,0.15) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 91% 35%, rgba(220,240,255,0.22) 0%, transparent 100%),
+      radial-gradient(1px 1px at 47% 55%, rgba(180,230,255,0.18) 0%, transparent 100%),
+      radial-gradient(1px 1px at 6% 70%,  rgba(200,220,240,0.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 63% 78%, rgba(180,230,255,0.14) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 65%, rgba(220,240,255,0.18) 0%, transparent 100%),
+      radial-gradient(1px 1px at 18% 88%, rgba(200,220,240,0.10) 0%, transparent 100%);
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    position:relative; border-bottom:1px solid var(--border2);
+    padding:1.4rem 2rem 1.1rem; display:flex; align-items:center;
+    justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    overflow:hidden; z-index:1;
+    background:linear-gradient(180deg, rgba(12,28,43,0.98) 0%, rgba(6,16,26,0.95) 100%);
+  }
+  .deco-left { position:absolute; left:-8px; bottom:-6px; width:155px; height:125px; pointer-events:none; opacity:0.92; }
+  .deco-right { position:absolute; right:155px; top:50%; transform:translateY(-50%); pointer-events:none; opacity:0.88; }
+  .header-content { position:relative; z-index:2; margin-left:145px; }
+
+  .site-header h1 {
+    font-family: var(--display);
+    font-size: 2rem; font-weight:700; letter-spacing:0.06em; line-height:1;
+    background:linear-gradient(135deg, #a8d8ea 0%, #d0ecf8 35%, #e8f5ff 50%, #b0d4e8 70%, #7bbfa0 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .title-et { font-style:italic; font-weight:400; }
+  .header-artist {
+    font-family: var(--display); font-style:italic; font-size:1rem;
+    color:var(--muted); margin-left:10px; letter-spacing:0.04em;
+    background:linear-gradient(135deg, #8ab8cc, #b8dfe8);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    vertical-align:middle;
+  }
+  .site-header p { font-size:12px; color:var(--muted); margin-top:4px; letter-spacing:0.04em; font-family:var(--font); }
+  .header-actions { position:relative; z-index:2; display:flex; gap:8px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width:900px; margin:0 auto; padding:1.5rem 1.25rem; position:relative; z-index:1; }
+
+  /* ── NOTE RAPIDE ── */
+  .quick-note-wrap {
+    background:var(--surface);
+    border:1px solid var(--border2);
+    border-radius:var(--radius);
+    padding:1rem 1.25rem;
+    margin-bottom:1.25rem;
+    position:relative;
+  }
+  .quick-note-wrap::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--accent), var(--silver), transparent);
+    opacity:0.35;
+    border-radius:var(--radius) var(--radius) 0 0;
+  }
+  .quick-note-label {
+    font-size:11px; color:var(--muted); text-transform:uppercase;
+    letter-spacing:0.08em; margin-bottom:8px; display:flex;
+    align-items:center; gap:6px;
+  }
+  .quick-note-label::before { content:'✦'; color:var(--accent); font-size:10px; }
+  #quick-note {
+    width:100%; background:transparent; border:none; outline:none;
+    color:var(--text); font-family:var(--font); font-size:14px;
+    line-height:1.7; resize:none; min-height:80px;
+    placeholder-color:var(--muted);
+  }
+  #quick-note::placeholder { color:var(--muted); font-style:italic; }
+  .quick-note-footer {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:6px;
+  }
+  .quick-note-saved { font-size:11px; color:var(--muted); font-style:italic; opacity:0; transition:opacity 0.4s; }
+  .quick-note-saved.show { opacity:1; }
+
+  /* ── STATS ── */
+  .stats-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:1.25rem; }
+  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; text-align:center; position:relative; overflow:hidden; }
+  .stat-card::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0.4; }
+  .stat-card .num { font-size:28px; font-weight:600; line-height:1; margin-bottom:4px; font-family:var(--display); }
+  .stat-card .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+  .stat-card.todo .num { color:var(--warn); }
+  .stat-card.doing .num { color:var(--accent); }
+  .stat-card.done .num { color:var(--green); }
+  .progress-wrap { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; margin-bottom:1.25rem; display:flex; align-items:center; gap:14px; }
+  .progress-wrap .label { font-size:12px; color:var(--muted); white-space:nowrap; }
+  .progress-track { flex:1; height:5px; background:var(--surface2); border-radius:99px; overflow:hidden; }
+  .progress-fill { height:5px; border-radius:99px; background:linear-gradient(90deg,#5ab0d0,#a8dcea,#c8f0e8); transition:width 0.4s ease; }
+  .progress-pct { font-size:13px; font-weight:600; color:var(--accent2); min-width:36px; text-align:right; }
+
+  /* ── TABS ── */
+  .tabs { display:flex; gap:2px; border-bottom:1px solid var(--border); margin-bottom:1.5rem; overflow-x:auto; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { padding:9px 13px; font-size:13px; font-family:var(--font); cursor:pointer; border:none; background:none; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; transition:color 0.15s; }
+  .tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .tab:hover:not(.active) { color:var(--text); }
+
+  /* ── SECTIONS ── */
+  .section { display:none; }
+  .section.active { display:block; }
+
+  /* ── CARDS ── */
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.25rem; margin-bottom:1rem; }
+  .card-title { font-size:11px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px; }
+
+  /* ── FORMS ── */
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .form-row.full { grid-template-columns:1fr; }
+  .input-group { display:flex; flex-direction:column; gap:5px; }
+  .input-group label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+  input[type=text],input[type=date],input[type=url],input[type=number],textarea,select {
+    width:100%; font-size:14px; font-family:var(--font); padding:8px 11px;
+    border:1px solid var(--border2); border-radius:8px;
+    background:var(--surface2); color:var(--text); outline:none; transition:border-color 0.15s;
+  }
+  input:focus,textarea:focus,select:focus { border-color:var(--accent); }
+  textarea { resize:vertical; min-height:72px; }
+  select { cursor:pointer; }
+  select option { background:var(--surface2); }
+
+  /* ── BUTTONS ── */
+  .btn { padding:8px 16px; font-size:13px; font-family:var(--font); cursor:pointer; border:1px solid var(--border2); border-radius:8px; background:transparent; color:var(--text); transition:background 0.15s,border-color 0.15s; }
+  .btn:hover { background:var(--surface2); }
+  .btn-accent { background:linear-gradient(135deg,#3a8fae,#5ab8d0); color:#06101a; border-color:transparent; font-weight:500; }
+  .btn-accent:hover { background:linear-gradient(135deg,#4aa0be,#6ac8e0); }
+  .btn-sm { padding:4px 10px; font-size:12px; }
+  .btn-danger { color:var(--danger); border-color:rgba(208,107,122,0.3); }
+  .btn-danger:hover { background:var(--danger-dim); }
+  .btn-ghost { border-color:transparent; color:var(--muted); }
+  .btn-ghost:hover { color:var(--text); background:var(--surface2); }
+  .form-actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+
+  /* ── BADGES ── */
+  .badge { display:inline-block; font-size:11px; font-weight:500; padding:3px 9px; border-radius:99px; }
+  .badge-todo { background:var(--warn-dim); color:var(--warn); }
+  .badge-doing { background:var(--accent-dim); color:var(--accent); }
+  .badge-done { background:var(--success-dim); color:var(--success); }
+  .badge-contact { background:var(--accent-dim); color:var(--accent); }
+  .badge-relance { background:var(--warn-dim); color:var(--warn); }
+  .badge-positif { background:var(--success-dim); color:var(--success); }
+  .badge-negatif { background:var(--danger-dim); color:var(--danger); }
+  .badge-insta { background:var(--insta-dim); color:var(--insta); }
+  .badge-tiktok { background:var(--tiktok-dim); color:var(--tiktok); }
+  .badge-both { background:rgba(150,100,200,0.12); color:#b090e0; }
+  .badge-idea { background:var(--warn-dim); color:var(--warn); }
+  .badge-planned { background:var(--accent-dim); color:var(--accent); }
+  .badge-posted { background:var(--success-dim); color:var(--success); }
+
+  /* ── TASK / LIST ITEMS ── */
+  .task-item { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); }
+  .task-item:last-child { border-bottom:none; }
+  .task-check { width:16px; height:16px; cursor:pointer; flex-shrink:0; margin-top:3px; accent-color:var(--accent); }
+  .task-body { flex:1; }
+  .task-text { font-size:14px; line-height:1.45; }
+  .task-text.done { text-decoration:line-through; color:var(--muted); }
+  .task-meta { font-size:11px; color:var(--muted); margin-top:3px; }
+  .radio-item { padding:10px 0; border-bottom:1px solid var(--border); }
+  .radio-item:last-child { border-bottom:none; }
+  .radio-row { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .radio-name { font-size:14px; font-weight:500; }
+  .radio-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+  .radio-note { font-size:12px; color:var(--muted); font-style:italic; margin-top:5px; background:var(--surface2); border-radius:6px; padding:6px 9px; }
+  .checklist-item { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+  .checklist-item:last-child { border-bottom:none; }
+  .press-link-item { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+  .press-link-item:last-child { border-bottom:none; }
+  .press-link-item a { font-size:12px; color:var(--accent); text-decoration:none; }
+  .press-link-item a:hover { text-decoration:underline; }
+  .qa-item { padding:12px 0; border-bottom:1px solid var(--border); }
+  .qa-item:last-child { border-bottom:none; }
+  .qa-q { font-size:14px; font-weight:500; color:var(--text); margin-bottom:5px; }
+  .qa-q::before { content:'Q '; color:var(--accent); }
+  .qa-a { font-size:14px; color:var(--muted); line-height:1.55; padding-left:16px; border-left:2px solid var(--border2); }
+
+  /* ── SOCIAL POST ITEMS ── */
+  .post-item { padding:11px 0; border-bottom:1px solid var(--border); }
+  .post-item:last-child { border-bottom:none; }
+  .post-header { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:5px; }
+  .post-tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .post-caption { font-size:14px; color:var(--text); margin-bottom:4px; line-height:1.5; }
+  .post-idea { font-size:12px; color:var(--muted); font-style:italic; background:var(--surface2); padding:5px 9px; border-radius:6px; margin-top:4px; }
+  .post-date { font-size:11px; color:var(--muted); }
+
+  /* ── IDEAS SECTION ── */
+  .idea-item { padding:11px 0; border-bottom:1px solid var(--border); }
+  .idea-item:last-child { border-bottom:none; }
+  .idea-cat-badge { display:inline-block; font-size:11px; padding:2px 9px; border-radius:99px; margin-right:6px; }
+  .idea-title { font-size:14px; font-weight:500; margin-bottom:4px; }
+  .idea-body { font-size:13px; color:var(--muted); line-height:1.55; }
+
+  /* ── CALENDAR ── */
+  .cal-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+  .cal-nav h2 { font-family:var(--display); font-size:1.2rem; font-weight:600; color:var(--accent2); text-transform:capitalize; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+  .cal-dayname { font-size:11px; color:var(--muted); text-align:center; padding:4px 0; text-transform:uppercase; letter-spacing:0.05em; }
+  .cal-cell { background:var(--surface); border:1px solid var(--border); border-radius:6px; min-height:58px; padding:4px 5px; cursor:pointer; transition:border-color 0.15s,background 0.15s; }
+  .cal-cell:hover { border-color:var(--accent); background:var(--surface2); }
+  .cal-cell.empty { background:transparent; border-color:transparent; cursor:default; }
+  .cal-cell.today { border-color:var(--accent); }
+  .cal-cell.today .cal-num { color:var(--accent); font-weight:600; }
+  .cal-cell.has-events { border-color:rgba(126,200,227,0.35); }
+  .cal-num { font-size:12px; color:var(--muted); margin-bottom:2px; }
+  .cal-dot-wrap { display:flex; flex-wrap:wrap; gap:2px; margin-top:2px; }
+  .cal-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+  .cal-dot-accent { background:var(--accent); }
+  .cal-dot-warn { background:var(--warn); }
+  .cal-dot-green { background:var(--green); }
+  .cal-dot-insta { background:var(--insta); }
+  .cal-dot-tiktok { background:var(--tiktok); }
+  .cal-event-label { font-size:9px; line-height:1.2; color:var(--accent2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+  .event-list-item { display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--border); }
+  .event-list-item:last-child { border-bottom:none; }
+  .event-info { flex:1; }
+  .event-title { font-size:13px; }
+  .event-date-str { font-size:11px; color:var(--muted); }
+
+  /* ── MODAL ── */
+  .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.70); z-index:100; align-items:center; justify-content:center; }
+  .modal-backdrop.open { display:flex; }
+  .modal { background:var(--surface); border:1px solid var(--border2); border-radius:14px; padding:1.5rem; width:min(520px,92vw); max-height:85vh; overflow-y:auto; }
+  .modal h2 { font-family:var(--display); font-size:18px; font-weight:600; margin-bottom:8px; }
+  .modal p { font-size:13px; color:var(--muted); margin-bottom:1rem; line-height:1.55; }
+  .code-block { background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-family:monospace; font-size:11px; color:var(--muted); max-height:120px; overflow-y:auto; word-break:break-all; margin-bottom:12px; }
+  .modal-actions { display:flex; gap:8px; flex-wrap:wrap; }
+
+  /* ── EMPTY ── */
+  .empty { text-align:center; padding:2.5rem 1rem; color:var(--muted); }
+  .empty-icon { font-size:36px; margin-bottom:10px; opacity:0.3; }
+  .empty p { font-size:13px; }
+
+  .settings-note { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5; }
+  .info-block { background:var(--surface2); border-radius:8px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .info-block-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
+  .info-block-value { font-size:14px; color:var(--text); font-weight:500; }
+  .info-block-note { font-size:12px; color:var(--muted); }
+  .send-item { padding:9px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .send-item:last-child { border-bottom:none; }
+  .send-detail { font-size:13px; }
+  .send-meta { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  @media(max-width:600px){
+    .stats-bar{grid-template-columns:repeat(3,1fr);}
+    .form-row{grid-template-columns:1fr;}
+    .site-header{padding:1rem;}
+    .container{padding:1rem;}
+    .header-content{margin-left:95px;}
+    .deco-left{width:95px;height:85px;}
+    .deco-right{right:80px;}
+    .cal-cell{min-height:42px;}
+    .cal-event-label{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <!-- Bouquet de bleuets -->
+  <svg class="deco-left" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke="#5a8a6a" stroke-linecap="round" fill="none">
+      <path d="M60 125 C58 110 52 95 48 75" stroke-width="1.6"/>
+      <path d="M60 125 C62 108 68 92 72 72" stroke-width="1.6"/>
+      <path d="M60 125 C60 108 60 90 60 68" stroke-width="1.5"/>
+      <path d="M60 125 C55 112 44 100 36 82" stroke-width="1.4"/>
+      <path d="M60 125 C65 110 76 100 84 82" stroke-width="1.4"/>
+      <path d="M60 125 C57 115 46 108 32 100" stroke-width="1.3"/>
+      <path d="M60 125 C63 114 74 107 88 98" stroke-width="1.3"/>
+      <path d="M54 98 C50 95 46 97 44 101" stroke-width="1.2" stroke="#4a7a5a"/>
+      <path d="M66 95 C70 92 74 94 75 98" stroke-width="1.2" stroke="#4a7a5a"/>
+    </g>
+    <g fill="#4a7a5a" opacity="0.7">
+      <ellipse cx="47" cy="99" rx="4" ry="2" transform="rotate(-30 47 99)"/>
+      <ellipse cx="73" cy="96" rx="4" ry="2" transform="rotate(30 73 96)"/>
+    </g>
+    <g transform="translate(60,44)"><g opacity="0.95"><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#2a6ab8" transform="rotate(0)"/><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#2a6ab8" transform="rotate(51.4)"/><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#3070c0" transform="rotate(102.8)"/><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#2a6ab8" transform="rotate(154.2)"/><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#3070c0" transform="rotate(205.6)"/><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#2a6ab8" transform="rotate(257)"/><ellipse cx="0" cy="-13" rx="4.5" ry="7" fill="#3070c0" transform="rotate(308.4)"/></g><circle cx="0" cy="0" r="5.5" fill="#1a3880"/><circle cx="0" cy="0" r="3" fill="#2a5ab0"/></g>
+    <g transform="translate(36,58)"><g opacity="0.88"><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#3878c8" transform="rotate(0)"/><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#2868b8" transform="rotate(51.4)"/><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#3878c8" transform="rotate(102.8)"/><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#2868b8" transform="rotate(154.2)"/><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#3878c8" transform="rotate(205.6)"/><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#2868b8" transform="rotate(257)"/><ellipse cx="0" cy="-11" rx="4" ry="6.5" fill="#3878c8" transform="rotate(308.4)"/></g><circle cx="0" cy="0" r="4.5" fill="#1a3880"/><circle cx="0" cy="0" r="2.5" fill="#2a5ab0"/></g>
+    <g transform="translate(86,55)"><g opacity="0.88"><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#4080d0" transform="rotate(26)"/><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#2a70c0" transform="rotate(77.4)"/><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#4080d0" transform="rotate(128.8)"/><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#2a70c0" transform="rotate(180.2)"/><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#4080d0" transform="rotate(231.6)"/><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#2a70c0" transform="rotate(283)"/><ellipse cx="0" cy="-10" rx="3.8" ry="6" fill="#4080d0" transform="rotate(334.4)"/></g><circle cx="0" cy="0" r="4" fill="#1a3880"/><circle cx="0" cy="0" r="2.2" fill="#2a5ab0"/></g>
+    <g transform="translate(24,82)"><g opacity="0.78"><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#5090d8" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#3880c8" transform="rotate(51.4)"/><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#5090d8" transform="rotate(102.8)"/><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#3880c8" transform="rotate(154.2)"/><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#5090d8" transform="rotate(205.6)"/><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#3880c8" transform="rotate(257)"/><ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#5090d8" transform="rotate(308.4)"/></g><circle cx="0" cy="0" r="3.5" fill="#1a3880"/><circle cx="0" cy="0" r="1.8" fill="#2a5ab0"/></g>
+    <g transform="translate(98,78)"><g opacity="0.72"><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#4a88d4" transform="rotate(18)"/><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#3070c0" transform="rotate(69.4)"/><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#4a88d4" transform="rotate(120.8)"/><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#3070c0" transform="rotate(172.2)"/><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#4a88d4" transform="rotate(223.6)"/><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#3070c0" transform="rotate(275)"/><ellipse cx="0" cy="-9" rx="3" ry="5" fill="#4a88d4" transform="rotate(326.4)"/></g><circle cx="0" cy="0" r="3.2" fill="#1a3880"/></g>
+    <g fill="#c8e8ff" opacity="0.6"><circle cx="52" cy="34" r="0.8"/><circle cx="68" cy="30" r="0.6"/><circle cx="44" cy="48" r="0.7"/><circle cx="82" cy="45" r="0.6"/></g>
+  </svg>
+
+  <!-- Brassards gonflables argentés -->
+  <svg class="deco-right" width="100" height="75" viewBox="0 0 100 75" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="arm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eef6ff"/><stop offset="18%" stop-color="#d0e8f8"/><stop offset="45%" stop-color="#a8c8e0"/><stop offset="72%" stop-color="#c8dcea"/><stop offset="100%" stop-color="#8aaec8"/></linearGradient>
+      <linearGradient id="arm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8f4ff"/><stop offset="20%" stop-color="#c4ddf0"/><stop offset="50%" stop-color="#9cbcd8"/><stop offset="78%" stop-color="#baced8"/><stop offset="100%" stop-color="#82a4c0"/></linearGradient>
+      <linearGradient id="shine1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="white" stop-opacity="0"/><stop offset="30%" stop-color="white" stop-opacity="0.55"/><stop offset="55%" stop-color="white" stop-opacity="0.7"/><stop offset="80%" stop-color="white" stop-opacity="0.3"/><stop offset="100%" stop-color="white" stop-opacity="0"/></linearGradient>
+      <linearGradient id="seam1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6a8eb0" stop-opacity="0"/><stop offset="20%" stop-color="#6a8eb0" stop-opacity="0.6"/><stop offset="50%" stop-color="#4a70a0" stop-opacity="0.8"/><stop offset="80%" stop-color="#6a8eb0" stop-opacity="0.6"/><stop offset="100%" stop-color="#6a8eb0" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g transform="translate(10,8) rotate(-8)">
+      <ellipse cx="30" cy="18" rx="30" ry="17" fill="url(#arm1)"/>
+      <ellipse cx="30" cy="9" rx="29" ry="5" fill="none" stroke="#d8eef8" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="30" cy="18" rx="29" ry="3.5" fill="none" stroke="url(#seam1)" stroke-width="1.2"/>
+      <ellipse cx="30" cy="11" rx="22" ry="6" fill="url(#shine1)" opacity="0.6"/>
+      <ellipse cx="18" cy="9" rx="6" ry="2.5" fill="white" opacity="0.35" transform="rotate(-5 18 9)"/>
+      <ellipse cx="56" cy="18" rx="3.5" ry="2.5" fill="#8aaec8" stroke="#c8dcea" stroke-width="0.8"/>
+      <ellipse cx="56" cy="18" rx="1.8" ry="1.2" fill="#d8eef8"/>
+      <ellipse cx="30" cy="30" rx="28" ry="4" fill="#507090" opacity="0.18"/>
+    </g>
+    <g transform="translate(12,38) rotate(6)">
+      <ellipse cx="30" cy="16" rx="28" ry="15.5" fill="url(#arm2)"/>
+      <ellipse cx="30" cy="8" rx="27" ry="4.5" fill="none" stroke="#cce6f8" stroke-width="1.3" opacity="0.45"/>
+      <ellipse cx="30" cy="16" rx="27" ry="3" fill="none" stroke="url(#seam1)" stroke-width="1.1"/>
+      <ellipse cx="30" cy="10" rx="20" ry="5.5" fill="url(#shine1)" opacity="0.5"/>
+      <ellipse cx="16" cy="8" rx="5" ry="2" fill="white" opacity="0.3" transform="rotate(-3 16 8)"/>
+      <ellipse cx="55" cy="16" rx="3" ry="2.2" fill="#82a4c0" stroke="#baced8" stroke-width="0.7"/>
+      <ellipse cx="55" cy="16" rx="1.5" ry="1" fill="#d0e8f8"/>
+      <ellipse cx="30" cy="28" rx="26" ry="3.5" fill="#507090" opacity="0.14"/>
+    </g>
+  </svg>
+
+  <div class="header-content">
+    <div style="display:flex;align-items:baseline;gap:4px">
+      <h1 id="site-title">BLEU<span class="title-et">et</span>S</h1>
+      <span class="header-artist">— Naïs</span>
+    </div>
+    <p id="site-sub">Tableau de bord — sortie du single</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-sm" onclick="openShare()">⇅ Partager / Importer</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- NOTE RAPIDE -->
+  <div class="quick-note-wrap">
+    <div class="quick-note-label">Note rapide</div>
+    <textarea id="quick-note" placeholder="Écris ici tout ce que tu veux te rappeler, une idée qui vient de te passer par la tête, quelque chose à ne pas oublier…" oninput="saveQuickNote()"></textarea>
+    <div class="quick-note-footer">
+      <span></span>
+      <span class="quick-note-saved" id="note-saved">✓ Sauvegardé</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar" id="stats-bar"></div>
+  <div class="progress-wrap" id="progress-wrap" style="display:none">
+    <span class="label">Progression globale</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-pct" id="progress-pct">0%</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('tasks',this)">✓ Tâches</button>
+    <button class="tab" onclick="showTab('radios',this)">📻 Démarchage</button>
+    <button class="tab" onclick="showTab('social',this)">📱 Réseaux</button>
+    <button class="tab" onclick="showTab('groover',this)">🎯 Groover</button>
+    <button class="tab" onclick="showTab('distrib',this)">📦 Distributeur</button>
+    <button class="tab" onclick="showTab('presse',this)">📄 Pack presse</button>
+    <button class="tab" onclick="showTab('questions',this)">💬 Questions</button>
+    <button class="tab" onclick="showTab('idees',this)">💡 Idées</button>
+    <button class="tab" onclick="showTab('calendar',this)">📅 Calendrier</button>
+    <button class="tab" onclick="showTab('settings',this)">⚙ Infos</button>
+  </div>
+
+  <!-- ─── TÂCHES ─── -->
+  <div class="section active" id="section-tasks">
+    <div class="card">
+      <div class="card-title">Nouvelle tâche</div>
+      <div class="form-row full"><div class="input-group"><label>Description</label><input type="text" id="t-text" placeholder="Ex : Envoyer le single aux webzines..."/></div></div>
+      <div class="form-row">
+        <div class="input-group"><label>Catégorie</label><select id="t-cat"><option>Promo & médias</option><option>Distribution</option><option>Pack presse</option><option>Réseaux sociaux</option><option>Logistique</option><option>Autre</option></select></div>
+        <div class="input-group"><label>Statut</label><select id="t-status"><option value="todo">À faire</option><option value="doing">En cours</option><option value="done">Fait ✓</option></select></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Date limite (optionnel)</label><input type="date" id="t-date"/></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addTask()">+ Ajouter</button></div>
+    </div>
+    <div id="tasks-out"></div>
+  </div>
+
+  <!-- ─── DÉMARCHAGE (ex-Radios) ─── -->
+  <div class="section" id="section-radios">
+    <div class="card">
+      <div class="card-title">Nouveau contact</div>
+      <div class="form-row">
+        <div class="input-group"><label>Nom (radio, blog, playlist...)</label><input type="text" id="r-name" placeholder="Ex: NRJ, Radio Nova, Playlist Spotify..."/></div>
+        <div class="input-group"><label>Contact / Programmateur</label><input type="text" id="r-contact" placeholder="Nom ou email"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Statut</label><select id="r-status"><option value="contact">À contacter</option><option value="relance">Relancé</option><option value="positif">Réponse positive ✓</option><option value="negatif">Refus</option></select></div>
+        <div class="input-group"><label>Date de contact</label><input type="date" id="r-date"/></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Notes / réponse obtenue</label><textarea id="r-note" placeholder="Ex: Intéressé, rappeler après le 15..."></textarea></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addRadio()">+ Ajouter</button></div>
+    </div>
+    <div id="radio-stats-bar" style="margin-bottom:1rem"></div>
+    <div id="radios-out"></div>
+  </div>
+
+  <!-- ─── RÉSEAUX SOCIAUX ─── -->
+  <div class="section" id="section-social">
+    <div class="card">
+      <div class="card-title">Nouveau post</div>
+      <div class="form-row">
+        <div class="input-group"><label>Plateforme</label><select id="p-platform"><option value="insta">Instagram</option><option value="tiktok">TikTok</option><option value="both">Les deux</option></select></div>
+        <div class="input-group"><label>Statut</label><select id="p-status"><option value="idea">Idée</option><option value="planned">Planifié</option><option value="posted">Publié ✓</option></select></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Description / Idée de contenu</label><textarea id="p-caption" placeholder="Ex : Vidéo behind the scenes du studio, teaser 15s avec le hook..."></textarea></div></div>
+      <div class="form-row">
+        <div class="input-group"><label>Date prévue</label><input type="date" id="p-date"/></div>
+        <div class="input-group"><label>Heure de publication</label><input type="text" id="p-time" placeholder="Ex: 18h30"/></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Notes / hashtags / collab</label><input type="text" id="p-notes" placeholder="Ex: #bleuets #nouveautitre @nomartiste..."/></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addPost()">+ Ajouter</button></div>
+    </div>
+    <div id="social-filters" style="margin-bottom:1rem;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm" style="border-color:var(--accent)" onclick="setSocialFilter('all',this)">Tous</button>
+      <button class="btn btn-sm" onclick="setSocialFilter('insta',this)">Instagram</button>
+      <button class="btn btn-sm" onclick="setSocialFilter('tiktok',this)">TikTok</button>
+      <button class="btn btn-sm" onclick="setSocialFilter('idea',this)">Idées</button>
+      <button class="btn btn-sm" onclick="setSocialFilter('planned',this)">Planifiés</button>
+      <button class="btn btn-sm" onclick="setSocialFilter('posted',this)">Publiés</button>
+    </div>
+    <div id="social-out"></div>
+  </div>
+
+  <!-- ─── GROOVER ─── -->
+  <div class="section" id="section-groover">
+    <div class="card">
+      <div class="card-title">Abonnement Groover</div>
+      <div class="form-row">
+        <div class="input-group"><label>Formule choisie</label><input type="text" id="g-plan" placeholder="Ex : Pack 20 crédits, abonnement mensuel..."/></div>
+        <div class="input-group"><label>Coût</label><input type="text" id="g-cost" placeholder="Ex: 25€"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Crédits disponibles</label><input type="number" id="g-credits" placeholder="Ex: 20" min="0"/></div>
+        <div class="input-group"><label>Crédits utilisés</label><input type="number" id="g-used" placeholder="Ex: 8" min="0"/></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Notes sur l'abonnement</label><textarea id="g-note" placeholder="Ex: Renouvelable le 15 du mois, lien dashboard..." style="min-height:50px"></textarea></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="saveGroover()">Enregistrer</button></div>
+      <div id="g-info" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Envois / Demandes</div>
+      <div class="form-row">
+        <div class="input-group"><label>Destinataire (blog, playlist, radio...)</label><input type="text" id="gs-to" placeholder="Ex: Playlist Spotify Pop FR, Blog MusicActu..."/></div>
+        <div class="input-group"><label>Crédits utilisés</label><input type="number" id="gs-credits" placeholder="Ex: 2" min="1"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Date d'envoi</label><input type="date" id="gs-date"/></div>
+        <div class="input-group"><label>Réponse obtenue</label><select id="gs-reply"><option value="wait">En attente</option><option value="positif">Positive ✓</option><option value="negatif">Refus</option><option value="silence">Sans réponse</option></select></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Notes</label><input type="text" id="gs-note" placeholder="Ex: Très bon feedback, veut le single complet..."/></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addGrooverSend()">+ Ajouter un envoi</button></div>
+    </div>
+    <div id="groover-sends-out"></div>
+  </div>
+
+  <!-- ─── DISTRIBUTEUR ─── -->
+  <div class="section" id="section-distrib">
+    <div class="card">
+      <div class="card-title">Informations distributeur</div>
+      <div class="form-row">
+        <div class="input-group"><label>Nom du distributeur</label><input type="text" id="d-name" placeholder="Ex: DistroKid, Believe, TuneCore..."/></div>
+        <div class="input-group"><label>Formule / Abonnement</label><input type="text" id="d-plan" placeholder="Ex: DistroKid Musician, 22$/an"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Date de mise en ligne prévue</label><input type="date" id="d-date"/></div>
+        <div class="input-group"><label>ISRC</label><input type="text" id="d-isrc" placeholder="Ex: FR-ABC-25-00001"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>UPC / Code barre</label><input type="text" id="d-upc"/></div>
+        <div class="input-group"><label>Statut distribution</label><select id="d-status"><option value="prep">En préparation</option><option value="submitted">Soumis</option><option value="live">En ligne ✓</option><option value="issue">Problème</option></select></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Plateformes cibles</label><input type="text" id="d-platforms" placeholder="Ex: Spotify, Deezer, Apple Music, YouTube Music, Tidal..."/></div></div>
+      <div class="form-row full"><div class="input-group"><label>Notes / identifiants / liens</label><textarea id="d-notes" placeholder="Mets ici tous les détails utiles : lien dashboard, identifiants, deadlines..."></textarea></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="saveDistrib()">Enregistrer</button></div>
+      <div id="d-info" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><div class="card-title">Checklist distribution</div><div id="distrib-checklist-out"></div></div>
+    <div class="card">
+      <div class="card-title">À faire côté distributeur</div>
+      <div class="form-row full"><div class="input-group"><label>Tâche</label><input type="text" id="dt-text" placeholder="Ex: Uploader le fichier WAV masté, Renseigner les métadonnées..."/></div></div>
+      <div class="form-row">
+        <div class="input-group"><label>Statut</label><select id="dt-status"><option value="todo">À faire</option><option value="doing">En cours</option><option value="done">Fait ✓</option></select></div>
+        <div class="input-group"><label>Date limite</label><input type="date" id="dt-date"/></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addDistribTask()">+ Ajouter</button></div>
+      <div id="distrib-tasks-out" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- ─── PACK PRESSE ─── -->
+  <div class="section" id="section-presse">
+    <div class="card"><div class="card-title">Checklist pack presse</div><div id="press-checklist-out"></div></div>
+    <div class="card">
+      <div class="card-title">Centralise tes liens & fichiers</div>
+      <div class="form-row">
+        <div class="input-group"><label>Nom du fichier</label><input type="text" id="pl-name" placeholder="Ex: Photo HD, Bio PDF..."/></div>
+        <div class="input-group"><label>Lien (Drive, Dropbox...)</label><input type="url" id="pl-link" placeholder="https://..."/></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addPressLink()">+ Ajouter</button></div>
+      <div id="press-links-out" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- ─── QUESTIONS (ex-Q&A) ─── -->
+  <div class="section" id="section-questions">
+    <div class="card">
+      <div class="card-title">Nouvelle question</div>
+      <div class="form-row full"><div class="input-group"><label>Question</label><input type="text" id="q-q" placeholder="Ex: D'où vient l'inspiration de ce titre ?"/></div></div>
+      <div class="form-row full"><div class="input-group"><label>Ta réponse préparée</label><textarea id="q-a" placeholder="Rédige ta réponse ici..."></textarea></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addQA()">+ Ajouter</button></div>
+    </div>
+    <div id="qa-out"></div>
+  </div>
+
+  <!-- ─── IDÉES ─── -->
+  <div class="section" id="section-idees">
+    <div class="card">
+      <div class="card-title">Nouvelle idée</div>
+      <div class="form-row">
+        <div class="input-group"><label>Titre de l'idée</label><input type="text" id="i-title" placeholder="Ex: Clip en bleu, Collab avec..."/></div>
+        <div class="input-group"><label>Catégorie</label>
+          <select id="i-cat">
+            <option value="visuel">Visuel / Clip</option>
+            <option value="collab">Collaboration</option>
+            <option value="promo">Promo / Marketing</option>
+            <option value="live">Live / Concerts</option>
+            <option value="contenu">Contenu créatif</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Description de l'idée</label><textarea id="i-body" placeholder="Décris ton idée en détail, avec tout ce qui te passe par la tête…"></textarea></div></div>
+      <div class="form-row full"><div class="input-group"><label>Références / inspirations (liens, noms...)</label><input type="text" id="i-ref" placeholder="Ex: clip de X, ambiance Y, photo de Z..."/></div></div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addIdee()">+ Ajouter l'idée</button></div>
+    </div>
+    <div id="idees-out"></div>
+  </div>
+
+  <!-- ─── CALENDRIER ─── -->
+  <div class="section" id="section-calendar">
+    <div class="card">
+      <div class="card-title">Ajouter une date importante</div>
+      <div class="form-row">
+        <div class="input-group"><label>Titre de l'événement</label><input type="text" id="ev-title" placeholder="Ex: Sortie du single, Interview NRJ, Post Insta teaser..."/></div>
+        <div class="input-group"><label>Date</label><input type="date" id="ev-date"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Catégorie couleur</label>
+          <select id="ev-color">
+            <option value="accent">🔵 Sortie / Distribution</option>
+            <option value="warn">🟡 Promo / Médias</option>
+            <option value="green">🟢 Confirmé / Positif</option>
+            <option value="insta">🟣 Instagram</option>
+            <option value="tiktok">🩵 TikTok</option>
+          </select>
+        </div>
+        <div class="input-group"><label>Notes</label><input type="text" id="ev-note" placeholder="Détails..."/></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-accent" onclick="addEvent()">+ Ajouter au calendrier</button></div>
+    </div>
+    <div class="card">
+      <div class="cal-nav">
+        <button class="btn btn-sm" onclick="calPrev()">← Mois préc.</button>
+        <h2 id="cal-title"></h2>
+        <button class="btn btn-sm" onclick="calNext()">Mois suiv. →</button>
+      </div>
+      <div class="cal-grid" id="cal-daynames"></div>
+      <div class="cal-grid" id="cal-cells" style="margin-top:3px"></div>
+    </div>
+    <div class="card"><div class="card-title">Toutes les dates</div><div id="events-list-out"></div></div>
+  </div>
+
+  <!-- ─── SETTINGS ─── -->
+  <div class="section" id="section-settings">
+    <div class="card">
+      <div class="card-title">Informations sur le single</div>
+      <div class="form-row">
+        <div class="input-group"><label>Titre du single</label><input type="text" id="s-title" placeholder="BLEUetS" oninput="saveSettings()"/></div>
+        <div class="input-group"><label>Date de sortie</label><input type="date" id="s-date" oninput="saveSettings()"/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Nom d'artiste</label><input type="text" id="s-artist" placeholder="Naïs" oninput="saveSettings()"/></div>
+        <div class="input-group"><label>Genre musical</label><input type="text" id="s-genre" placeholder="Ex: Pop, R&B, Hip-hop..." oninput="saveSettings()"/></div>
+      </div>
+      <div class="form-row full"><div class="input-group"><label>Label / Distribution</label><input type="text" id="s-label" placeholder="Ex: Autoproduit, DistroKid, Believe..." oninput="saveSettings()"/></div></div>
+      <div class="form-row full"><div class="input-group"><label>Description du projet</label><textarea id="s-desc" placeholder="Quelques mots sur ton single..." oninput="saveSettings()"></textarea></div></div>
+      <p class="settings-note">💾 Données sauvegardées dans ton navigateur. Utilise <strong>Partager / Importer</strong> pour synchroniser avec ton amie.</p>
+    </div>
+  </div>
+</main>
+
+<!-- SHARE MODAL -->
+<div class="modal-backdrop" id="share-modal">
+  <div class="modal">
+    <h2>Partager & synchroniser</h2>
+    <p>Copie le code et envoie-le à ton amie. Elle peut l'importer dans son fichier via "Importer un code".</p>
+    <div class="code-block" id="share-code"></div>
+    <div class="modal-actions">
+      <button class="btn btn-accent" onclick="copyShareCode()">📋 Copier le code</button>
+      <button class="btn" onclick="openImport()">⇩ Importer un code</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Fermer</button>
+    </div>
+    <div id="import-area" style="display:none;margin-top:1rem">
+      <div class="input-group" style="margin-bottom:10px"><label>Colle le code ici</label><textarea id="import-code" style="min-height:90px" placeholder="Colle le code ici..."></textarea></div>
+      <button class="btn btn-accent" onclick="importCode()">Importer</button>
+      <span id="import-msg" style="font-size:12px;color:var(--success);margin-left:10px;display:none">✓ Importé !</span>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR DAY MODAL -->
+<div class="modal-backdrop" id="cal-modal">
+  <div class="modal">
+    <h2 id="cal-modal-title">Événements</h2>
+    <div id="cal-modal-content"></div>
+    <div class="modal-actions" style="margin-top:1rem"><button class="btn btn-ghost" onclick="document.getElementById('cal-modal').classList.remove('open')">Fermer</button></div>
+  </div>
+</div>
+
+<script>
+const SK='bleuets_v4';
+let socialFilter='all';
+let calYear,calMonth;
+const today=new Date();
+calYear=today.getFullYear();calMonth=today.getMonth();
+
+let D={
+  tasks:[],radios:[],pressLinks:[],qa:[],
+  posts:[],groover:{},grooverSends:[],distrib:{},distribTasks:[],
+  events:[],idees:[],quickNote:'',
+  pressChecklist:[
+    {id:'bio',label:'Biographie courte (150 mots)',done:false},
+    {id:'bio-long',label:'Biographie longue (400 mots)',done:false},
+    {id:'photo',label:'Photos haute résolution (min. 3)',done:false},
+    {id:'cover',label:'Artwork / pochette',done:false},
+    {id:'cp',label:'Communiqué de presse',done:false},
+    {id:'dossier',label:'Dossier de presse PDF complet',done:false},
+    {id:'audio',label:'Fichier audio WAV / MP3 haute qualité',done:false},
+    {id:'clip',label:'Clip vidéo ou lyric video',done:false},
+    {id:'links',label:'Liens streaming (Spotify, Deezer, Apple...)',done:false},
+    {id:'socials',label:'Réseaux sociaux à jour',done:false},
+    {id:'contact',label:'Contact presse / booker à jour',done:false},
+  ],
+  distribChecklist:[
+    {id:'wav',label:'Fichier audio WAV 24bit / 16bit fourni',done:false},
+    {id:'meta',label:'Métadonnées complètes (titre, artiste, compositeur, éditeur)',done:false},
+    {id:'cover-dist',label:'Pochette 3000×3000px JPG/PNG',done:false},
+    {id:'isrc',label:'Code ISRC obtenu',done:false},
+    {id:'upc',label:'Code UPC / EAN obtenu',done:false},
+    {id:'date-dist',label:'Date de sortie confirmée avec le distributeur',done:false},
+    {id:'platforms',label:'Plateformes de distribution sélectionnées',done:false},
+    {id:'royalties',label:'Informations de royalties / droits renseignées',done:false},
+    {id:'smartlink',label:'Smart link / lien promo créé',done:false},
+  ],
+  settings:{}
+};
+
+function load(){
+  try{
+    const s=localStorage.getItem(SK);
+    if(s){
+      const p=JSON.parse(s);
+      ['tasks','radios','pressLinks','qa','posts','grooverSends','distribTasks','events','idees'].forEach(k=>{if(p[k])D[k]=p[k];});
+      if(p.groover)D.groover=p.groover;
+      if(p.distrib)D.distrib=p.distrib;
+      if(p.settings)D.settings=p.settings;
+      if(p.quickNote)D.quickNote=p.quickNote;
+      if(p.pressChecklist)p.pressChecklist.forEach(sv=>{const it=D.pressChecklist.find(i=>i.id===sv.id);if(it)it.done=sv.done;});
+      if(p.distribChecklist)p.distribChecklist.forEach(sv=>{const it=D.distribChecklist.find(i=>i.id===sv.id);if(it)it.done=sv.done;});
+    }
+  }catch(e){}
+}
+function save(){try{localStorage.setItem(SK,JSON.stringify(D));}catch(e){}}
+
+function showTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='calendar')renderCalendar();
+}
+
+/* ── NOTE RAPIDE ── */
+let noteTimer=null;
+function saveQuickNote(){
+  D.quickNote=document.getElementById('quick-note').value;
+  save();
+  clearTimeout(noteTimer);
+  const el=document.getElementById('note-saved');
+  el.classList.remove('show');
+  noteTimer=setTimeout(()=>el.classList.add('show'),300);
+}
+
+/* ── STATS ── */
+function renderStats(){
+  const todo=D.tasks.filter(t=>t.status==='todo').length;
+  const doing=D.tasks.filter(t=>t.status==='doing').length;
+  const done=D.tasks.filter(t=>t.status==='done').length;
+  const total=D.tasks.length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('stats-bar').innerHTML=`
+    <div class="stat-card todo"><div class="num">${todo}</div><div class="lbl">À faire</div></div>
+    <div class="stat-card doing"><div class="num">${doing}</div><div class="lbl">En cours</div></div>
+    <div class="stat-card done"><div class="num">${done}</div><div class="lbl">Faits</div></div>`;
+  const pw=document.getElementById('progress-wrap');
+  if(total>0){pw.style.display='flex';document.getElementById('progress-fill').style.width=pct+'%';document.getElementById('progress-pct').textContent=pct+'%';}
+  else pw.style.display='none';
+}
+
+/* ── TASKS ── */
+function addTask(){
+  const text=document.getElementById('t-text').value.trim();if(!text)return;
+  D.tasks.push({id:Date.now(),text,cat:document.getElementById('t-cat').value,status:document.getElementById('t-status').value,date:document.getElementById('t-date').value});
+  document.getElementById('t-text').value='';document.getElementById('t-date').value='';
+  save();renderAll();
+}
+function toggleTask(id){const t=D.tasks.find(t=>t.id===id);if(t){t.status=t.status==='done'?'todo':'done';save();renderAll();}}
+function deleteTask(id){D.tasks=D.tasks.filter(t=>t.id!==id);save();renderAll();}
+function renderTasks(){
+  const sl={todo:'À faire',doing:'En cours',done:'Fait'};
+  if(!D.tasks.length){document.getElementById('tasks-out').innerHTML='<div class="empty"><div class="empty-icon">✓</div><p>Ajoute ta première tâche</p></div>';return;}
+  let html='';
+  ['todo','doing','done'].forEach(status=>{
+    const items=D.tasks.filter(t=>t.status===status);if(!items.length)return;
+    html+=`<div class="card"><div class="card-title">${sl[status]} (${items.length})</div>`;
+    items.forEach(t=>{
+      const df=t.date?new Date(t.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
+      html+=`<div class="task-item"><input type="checkbox" class="task-check" ${t.status==='done'?'checked':''} onchange="toggleTask(${t.id})"><div class="task-body"><div class="task-text ${t.status==='done'?'done':''}">${esc(t.text)}</div><div class="task-meta">${esc(t.cat)}${df?' · '+df:''}</div></div><span class="badge badge-${t.status}" style="flex-shrink:0">${sl[t.status]}</span><button class="btn btn-sm btn-danger" onclick="deleteTask(${t.id})">✕</button></div>`;
+    });html+='</div>';
+  });
+  document.getElementById('tasks-out').innerHTML=html;
+}
+
+/* ── RADIOS / DÉMARCHAGE ── */
+function addRadio(){
+  const name=document.getElementById('r-name').value.trim();if(!name)return;
+  D.radios.push({id:Date.now(),name,contact:document.getElementById('r-contact').value.trim(),status:document.getElementById('r-status').value,date:document.getElementById('r-date').value,note:document.getElementById('r-note').value.trim()});
+  ['r-name','r-contact','r-note'].forEach(id=>document.getElementById(id).value='');document.getElementById('r-date').value='';
+  save();renderAll();
+}
+function deleteRadio(id){D.radios=D.radios.filter(r=>r.id!==id);save();renderAll();}
+function renderRadios(){
+  const sl={contact:'À contacter',relance:'Relancé',positif:'Réponse positive',negatif:'Refus'};
+  if(D.radios.length){
+    const c={contact:0,relance:0,positif:0,negatif:0};D.radios.forEach(r=>c[r.status]++);
+    document.getElementById('radio-stats-bar').innerHTML=`<div class="stats-bar" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card" style="border-left:2px solid var(--accent)"><div class="num" style="font-size:22px;color:var(--accent)">${c.contact}</div><div class="lbl">À contacter</div></div>
+      <div class="stat-card" style="border-left:2px solid var(--warn)"><div class="num" style="font-size:22px;color:var(--warn)">${c.relance}</div><div class="lbl">Relancé</div></div>
+      <div class="stat-card" style="border-left:2px solid var(--green)"><div class="num" style="font-size:22px;color:var(--green)">${c.positif}</div><div class="lbl">Positif</div></div>
+      <div class="stat-card" style="border-left:2px solid var(--danger)"><div class="num" style="font-size:22px;color:var(--danger)">${c.negatif}</div><div class="lbl">Refus</div></div>
+    </div>`;
+  } else document.getElementById('radio-stats-bar').innerHTML='';
+  if(!D.radios.length){document.getElementById('radios-out').innerHTML='<div class="empty"><div class="empty-icon">📻</div><p>Commence à lister les contacts à démarcher</p></div>';return;}
+  let html='';
+  ['contact','relance','positif','negatif'].forEach(status=>{
+    const items=D.radios.filter(r=>r.status===status);if(!items.length)return;
+    html+=`<div class="card"><div class="card-title"><span class="badge badge-${status}">${sl[status]}</span> · ${items.length}</div>`;
+    items.forEach(r=>{
+      const df=r.date?new Date(r.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
+      html+=`<div class="radio-item"><div class="radio-row"><div><div class="radio-name">${esc(r.name)}</div><div class="radio-sub">${r.contact?'👤 '+esc(r.contact):''}${r.contact&&df?' · ':''}${df?'📅 '+df:''}</div></div><button class="btn btn-sm btn-danger" onclick="deleteRadio(${r.id})">✕</button></div>${r.note?`<div class="radio-note">${esc(r.note)}</div>`:''}</div>`;
+    });html+='</div>';
+  });
+  document.getElementById('radios-out').innerHTML=html;
+}
+
+/* ── SOCIAL ── */
+function setSocialFilter(f,btn){
+  socialFilter=f;
+  document.querySelectorAll('#social-filters .btn').forEach(b=>b.style.borderColor='');
+  btn.style.borderColor='var(--accent)';renderPosts();
+}
+function addPost(){
+  const caption=document.getElementById('p-caption').value.trim();if(!caption)return;
+  D.posts.push({id:Date.now(),platform:document.getElementById('p-platform').value,status:document.getElementById('p-status').value,caption,date:document.getElementById('p-date').value,time:document.getElementById('p-time').value.trim(),notes:document.getElementById('p-notes').value.trim()});
+  ['p-caption','p-time','p-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-date').value='';
+  save();renderPosts();
+}
+function deletePost(id){D.posts=D.posts.filter(p=>p.id!==id);save();renderPosts();}
+function renderPosts(){
+  const platLabel={insta:'Instagram',tiktok:'TikTok',both:'Instagram + TikTok'};
+  const statLabel={idea:'Idée',planned:'Planifié',posted:'Publié'};
+  let items=D.posts;
+  if(socialFilter==='insta')items=items.filter(p=>p.platform==='insta'||p.platform==='both');
+  else if(socialFilter==='tiktok')items=items.filter(p=>p.platform==='tiktok'||p.platform==='both');
+  else if(['idea','planned','posted'].includes(socialFilter))items=items.filter(p=>p.status===socialFilter);
+  if(!items.length){document.getElementById('social-out').innerHTML='<div class="empty"><div class="empty-icon">📱</div><p>Ajoute ton premier post</p></div>';return;}
+  const sorted=[...items].sort((a,b)=>a.date&&b.date?(a.date<b.date?-1:1):a.date?-1:1);
+  document.getElementById('social-out').innerHTML='<div class="card">'+sorted.map(p=>{
+    const df=p.date?new Date(p.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
+    return `<div class="post-item"><div class="post-header"><div class="post-tags"><span class="badge badge-${p.platform}">${platLabel[p.platform]}</span><span class="badge badge-${p.status}">${statLabel[p.status]}</span></div><div style="display:flex;align-items:center;gap:6px">${df?`<span class="post-date">${df}${p.time?' '+p.time:''}</span>`:''}<button class="btn btn-sm btn-danger" onclick="deletePost(${p.id})">✕</button></div></div><div class="post-caption">${esc(p.caption)}</div>${p.notes?`<div class="post-idea">${esc(p.notes)}</div>`:''}</div>`;
+  }).join('')+'</div>';
+}
+
+/* ── GROOVER ── */
+function saveGroover(){
+  D.groover={plan:document.getElementById('g-plan').value.trim(),cost:document.getElementById('g-cost').value.trim(),credits:document.getElementById('g-credits').value,used:document.getElementById('g-used').value,note:document.getElementById('g-note').value.trim()};
+  save();renderGrooverInfo();
+}
+function renderGrooverInfo(){
+  const g=D.groover;if(!g||!g.plan){document.getElementById('g-info').innerHTML='';return;}
+  const remaining=(parseInt(g.credits)||0)-(parseInt(g.used)||0);
+  document.getElementById('g-info').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+    <div class="info-block" style="flex-direction:column"><div class="info-block-label">Formule</div><div class="info-block-value">${esc(g.plan)}</div>${g.cost?`<div class="info-block-note">${esc(g.cost)}</div>`:''}</div>
+    <div class="info-block" style="flex-direction:column"><div class="info-block-label">Crédits</div><div class="info-block-value" style="color:var(--accent)">${g.credits||0} total · ${g.used||0} utilisés</div><div class="info-block-note" style="color:${remaining>0?'var(--green)':'var(--danger)'}">${remaining} restant(s)</div></div>
+    ${g.note?`<div class="info-block" style="flex-direction:column;grid-column:1/-1"><div class="info-block-label">Notes</div><div class="info-block-note">${esc(g.note)}</div></div>`:''}
+  </div>`;
+  if(g.plan)document.getElementById('g-plan').value=g.plan;
+  if(g.cost)document.getElementById('g-cost').value=g.cost;
+  if(g.credits)document.getElementById('g-credits').value=g.credits;
+  if(g.used)document.getElementById('g-used').value=g.used;
+  if(g.note)document.getElementById('g-note').value=g.note;
+}
+function addGrooverSend(){
+  const to=document.getElementById('gs-to').value.trim();if(!to)return;
+  D.grooverSends.push({id:Date.now(),to,credits:document.getElementById('gs-credits').value,date:document.getElementById('gs-date').value,reply:document.getElementById('gs-reply').value,note:document.getElementById('gs-note').value.trim()});
+  ['gs-to','gs-note'].forEach(id=>document.getElementById(id).value='');document.getElementById('gs-credits').value='';document.getElementById('gs-date').value='';
+  save();renderGrooverSends();
+}
+function deleteGrooverSend(id){D.grooverSends=D.grooverSends.filter(s=>s.id!==id);save();renderGrooverSends();}
+function renderGrooverSends(){
+  if(!D.grooverSends.length){document.getElementById('groover-sends-out').innerHTML='<div class="empty" style="padding:1.5rem"><div class="empty-icon" style="font-size:28px">🎯</div><p>Aucun envoi enregistré</p></div>';return;}
+  const rl={wait:'En attente',positif:'Positive ✓',negatif:'Refus',silence:'Sans réponse'};
+  const rc={wait:'var(--muted)',positif:'var(--green)',negatif:'var(--danger)',silence:'var(--warn)'};
+  const total=D.grooverSends.reduce((s,i)=>s+(parseInt(i.credits)||0),0);
+  let html=`<div class="card"><div class="card-title">Total : ${D.grooverSends.length} envoi(s) · ${total} crédit(s) utilisé(s)</div>`;
+  D.grooverSends.forEach(s=>{
+    const df=s.date?new Date(s.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
+    html+=`<div class="send-item"><div style="flex:1"><div class="send-detail">${esc(s.to)}</div><div class="send-meta">${s.credits?s.credits+' crédit(s)':''}${df?' · '+df:''} <span style="color:${rc[s.reply]}">${rl[s.reply]}</span></div>${s.note?`<div class="send-meta" style="font-style:italic;margin-top:2px">${esc(s.note)}</div>`:''}</div><button class="btn btn-sm btn-danger" onclick="deleteGrooverSend(${s.id})">✕</button></div>`;
+  });
+  document.getElementById('groover-sends-out').innerHTML=html+'</div>';
+}
+
+/* ── DISTRIB ── */
+function saveDistrib(){
+  D.distrib={name:document.getElementById('d-name').value.trim(),plan:document.getElementById('d-plan').value.trim(),date:document.getElementById('d-date').value,isrc:document.getElementById('d-isrc').value.trim(),upc:document.getElementById('d-upc').value.trim(),status:document.getElementById('d-status').value,platforms:document.getElementById('d-platforms').value.trim(),notes:document.getElementById('d-notes').value.trim()};
+  save();renderDistribInfo();
+}
+function renderDistribInfo(){
+  const d=D.distrib;if(!d||!d.name){document.getElementById('d-info').innerHTML='';return;}
+  const stl={prep:'En préparation',submitted:'Soumis',live:'En ligne ✓',issue:'Problème'};
+  const stc={prep:'var(--muted)',submitted:'var(--accent)',live:'var(--green)',issue:'var(--danger)'};
+  const df=d.date?new Date(d.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+  document.getElementById('d-info').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+    <div class="info-block" style="flex-direction:column"><div class="info-block-label">Distributeur</div><div class="info-block-value">${esc(d.name)}</div>${d.plan?`<div class="info-block-note">${esc(d.plan)}</div>`:''}</div>
+    <div class="info-block" style="flex-direction:column"><div class="info-block-label">Statut</div><div class="info-block-value" style="color:${stc[d.status]}">${stl[d.status]}</div>${df?`<div class="info-block-note">Mise en ligne : ${df}</div>`:''}</div>
+    ${d.isrc?`<div class="info-block" style="flex-direction:column"><div class="info-block-label">ISRC</div><div class="info-block-value" style="font-size:12px">${esc(d.isrc)}</div></div>`:''}
+    ${d.upc?`<div class="info-block" style="flex-direction:column"><div class="info-block-label">UPC</div><div class="info-block-value" style="font-size:12px">${esc(d.upc)}</div></div>`:''}
+    ${d.platforms?`<div class="info-block" style="flex-direction:column;grid-column:1/-1"><div class="info-block-label">Plateformes</div><div class="info-block-note">${esc(d.platforms)}</div></div>`:''}
+    ${d.notes?`<div class="info-block" style="flex-direction:column;grid-column:1/-1"><div class="info-block-label">Notes</div><div class="info-block-note">${esc(d.notes)}</div></div>`:''}
+  </div>`;
+  Object.entries({name:'d-name',plan:'d-plan',date:'d-date',isrc:'d-isrc',upc:'d-upc',status:'d-status',platforms:'d-platforms',notes:'d-notes'}).forEach(([k,id])=>{if(d[k])document.getElementById(id).value=d[k];});
+}
+function toggleDistribCheck(id){const it=D.distribChecklist.find(i=>i.id===id);if(it){it.done=!it.done;save();renderDistribChecklist();}}
+function renderDistribChecklist(){
+  const done=D.distribChecklist.filter(i=>i.done).length;const total=D.distribChecklist.length;const pct=Math.round(done/total*100);
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:12px;color:var(--muted)">${done} / ${total} prêts</span><span style="font-size:13px;font-weight:600;color:${done===total?'var(--green)':'var(--accent)'}">${pct}%</span></div><div class="progress-track" style="margin-bottom:14px"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+  D.distribChecklist.forEach(item=>{html+=`<div class="checklist-item"><input type="checkbox" class="task-check" ${item.done?'checked':''} onchange="toggleDistribCheck('${item.id}')"><span class="task-text ${item.done?'done':''}">${item.label}</span></div>`;});
+  document.getElementById('distrib-checklist-out').innerHTML=html;
+}
+function addDistribTask(){
+  const text=document.getElementById('dt-text').value.trim();if(!text)return;
+  D.distribTasks.push({id:Date.now(),text,status:document.getElementById('dt-status').value,date:document.getElementById('dt-date').value});
+  document.getElementById('dt-text').value='';document.getElementById('dt-date').value='';
+  save();renderDistribTasks();
+}
+function deleteDistribTask(id){D.distribTasks=D.distribTasks.filter(t=>t.id!==id);save();renderDistribTasks();}
+function renderDistribTasks(){
+  const sl={todo:'À faire',doing:'En cours',done:'Fait'};
+  if(!D.distribTasks.length){document.getElementById('distrib-tasks-out').innerHTML='<div style="font-size:13px;color:var(--muted);padding:6px 0">Aucune tâche pour l\'instant.</div>';return;}
+  document.getElementById('distrib-tasks-out').innerHTML=D.distribTasks.map(t=>{
+    const df=t.date?new Date(t.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
+    return `<div class="task-item"><div class="task-body"><div class="task-text ${t.status==='done'?'done':''}">${esc(t.text)}</div>${df?`<div class="task-meta">${df}</div>`:''}</div><span class="badge badge-${t.status}">${sl[t.status]}</span><button class="btn btn-sm btn-danger" onclick="deleteDistribTask(${t.id})" style="margin-left:6px">✕</button></div>`;
+  }).join('');
+}
+
+/* ── PRESS ── */
+function togglePress(id){const it=D.pressChecklist.find(i=>i.id===id);if(it){it.done=!it.done;save();renderPressChecklist();}}
+function renderPressChecklist(){
+  const done=D.pressChecklist.filter(i=>i.done).length;const total=D.pressChecklist.length;const pct=Math.round(done/total*100);
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:12px;color:var(--muted)">${done} / ${total} prêts</span><span style="font-size:13px;font-weight:600;color:${done===total?'var(--green)':'var(--accent)'}">${pct}%</span></div><div class="progress-track" style="margin-bottom:14px"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+  D.pressChecklist.forEach(item=>{html+=`<div class="checklist-item"><input type="checkbox" class="task-check" ${item.done?'checked':''} onchange="togglePress('${item.id}')"><span class="task-text ${item.done?'done':''}">${item.label}</span></div>`;});
+  document.getElementById('press-checklist-out').innerHTML=html;
+}
+function addPressLink(){
+  const name=document.getElementById('pl-name').value.trim();if(!name)return;
+  D.pressLinks.push({id:Date.now(),name,link:document.getElementById('pl-link').value.trim()});
+  document.getElementById('pl-name').value='';document.getElementById('pl-link').value='';
+  save();renderPressLinks();
+}
+function deletePressLink(id){D.pressLinks=D.pressLinks.filter(l=>l.id!==id);save();renderPressLinks();}
+function renderPressLinks(){
+  if(!D.pressLinks.length){document.getElementById('press-links-out').innerHTML='<div style="font-size:12px;color:var(--muted);padding:6px 0">Aucun lien ajouté pour l\'instant.</div>';return;}
+  document.getElementById('press-links-out').innerHTML=D.pressLinks.map(l=>`<div class="press-link-item"><span style="font-size:16px">📎</span><div style="flex:1"><div style="font-size:13px;font-weight:500">${esc(l.name)}</div>${l.link?`<a href="${l.link}" target="_blank">${l.link.substring(0,50)}${l.link.length>50?'…':''}</a>`:''}</div><button class="btn btn-sm btn-danger" onclick="deletePressLink(${l.id})">✕</button></div>`).join('');
+}
+
+/* ── Q&A / QUESTIONS ── */
+function addQA(){
+  const q=document.getElementById('q-q').value.trim();if(!q)return;
+  D.qa.push({id:Date.now(),q,a:document.getElementById('q-a').value.trim()});
+  document.getElementById('q-q').value='';document.getElementById('q-a').value='';
+  save();renderQA();
+}
+function deleteQA(id){D.qa=D.qa.filter(i=>i.id!==id);save();renderQA();}
+function renderQA(){
+  if(!D.qa.length){document.getElementById('qa-out').innerHTML='<div class="empty"><div class="empty-icon">💬</div><p>Prépare tes réponses aux questions des médias</p></div>';return;}
+  document.getElementById('qa-out').innerHTML='<div class="card">'+D.qa.map(item=>`<div class="qa-item"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="qa-q">${esc(item.q)}</div><button class="btn btn-sm btn-danger" onclick="deleteQA(${item.id})" style="flex-shrink:0">✕</button></div>${item.a?`<div class="qa-a">${esc(item.a)}</div>`:'<div style="font-size:12px;color:var(--muted);font-style:italic;margin-top:4px">Réponse à rédiger...</div>'}</div>`).join('')+'</div>';
+}
+
+/* ── IDÉES ── */
+const catColors={visuel:'var(--accent)',collab:'var(--insta)',promo:'var(--warn)',live:'var(--green)',contenu:'var(--tiktok)',autre:'var(--muted)'};
+const catLabels={visuel:'Visuel / Clip',collab:'Collaboration',promo:'Promo / Marketing',live:'Live / Concerts',contenu:'Contenu créatif',autre:'Autre'};
+function addIdee(){
+  const title=document.getElementById('i-title').value.trim();if(!title)return;
+  D.idees.push({id:Date.now(),title,cat:document.getElementById('i-cat').value,body:document.getElementById('i-body').value.trim(),ref:document.getElementById('i-ref').value.trim()});
+  ['i-title','i-body','i-ref'].forEach(id=>document.getElementById(id).value='');
+  save();renderIdees();
+}
+function deleteIdee(id){D.idees=D.idees.filter(i=>i.id!==id);save();renderIdees();}
+function renderIdees(){
+  if(!D.idees.length){document.getElementById('idees-out').innerHTML='<div class="empty"><div class="empty-icon">💡</div><p>Ajoute tes premières idées créatives</p></div>';return;}
+  document.getElementById('idees-out').innerHTML='<div class="card">'+D.idees.map(item=>`
+    <div class="idea-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px">
+        <div>
+          <span class="idea-cat-badge" style="background:${catColors[item.cat]}22;color:${catColors[item.cat]}">${catLabels[item.cat]}</span>
+          <span class="idea-title" style="display:inline">${esc(item.title)}</span>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="deleteIdee(${item.id})" style="flex-shrink:0">✕</button>
+      </div>
+      ${item.body?`<div class="idea-body">${esc(item.body)}</div>`:''}
+      ${item.ref?`<div style="font-size:12px;color:var(--accent);margin-top:4px">🔗 ${esc(item.ref)}</div>`:''}
+    </div>`).join('')+'</div>';
+}
+
+/* ── CALENDAR ── */
+const dotColor={accent:'cal-dot-accent',warn:'cal-dot-warn',green:'cal-dot-green',insta:'cal-dot-insta',tiktok:'cal-dot-tiktok'};
+function addEvent(){
+  const title=document.getElementById('ev-title').value.trim();const date=document.getElementById('ev-date').value;if(!title||!date)return;
+  D.events.push({id:Date.now(),title,date,color:document.getElementById('ev-color').value,note:document.getElementById('ev-note').value.trim()});
+  document.getElementById('ev-title').value='';document.getElementById('ev-date').value='';document.getElementById('ev-note').value='';
+  save();renderCalendar();renderEventsList();
+}
+function deleteEvent(id){D.events=D.events.filter(e=>e.id!==id);save();renderCalendar();renderEventsList();}
+function calPrev(){calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+function calNext(){calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function renderCalendar(){
+  const months=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  document.getElementById('cal-title').textContent=months[calMonth]+' '+calYear;
+  const days=['L','M','M','J','V','S','D'];
+  document.getElementById('cal-daynames').innerHTML=days.map(d=>`<div class="cal-dayname">${d}</div>`).join('');
+  const firstDay=new Date(calYear,calMonth,1);let startDow=firstDay.getDay()-1;if(startDow<0)startDow=6;
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const todayStr=today.toISOString().split('T')[0];
+  let cells='';
+  for(let i=0;i<startDow;i++)cells+=`<div class="cal-cell empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const dateStr=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const evs=D.events.filter(e=>e.date===dateStr);
+    cells+=`<div class="cal-cell${dateStr===todayStr?' today':''}${evs.length?' has-events':''}" onclick="openDayModal('${dateStr}')">
+      <div class="cal-num">${d}</div>
+      <div class="cal-dot-wrap">${evs.slice(0,3).map(e=>`<div class="cal-dot ${dotColor[e.color]||'cal-dot-accent'}" title="${esc(e.title)}"></div>`).join('')}</div>
+      <div class="cal-event-label">${evs.length>0?esc(evs[0].title):''}</div>
+    </div>`;
+  }
+  document.getElementById('cal-cells').innerHTML=cells;renderEventsList();
+}
+function openDayModal(dateStr){
+  const evs=D.events.filter(e=>e.date===dateStr);
+  const df=new Date(dateStr+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('cal-modal-title').textContent=df.charAt(0).toUpperCase()+df.slice(1);
+  document.getElementById('cal-modal-content').innerHTML=!evs.length?'<p style="color:var(--muted);font-size:13px">Aucun événement ce jour.</p>':evs.map(e=>`<div class="event-list-item"><div class="event-dot" style="background:var(--${e.color});width:8px;height:8px;border-radius:50%;flex-shrink:0"></div><div class="event-info"><div class="event-title">${esc(e.title)}</div>${e.note?`<div class="event-date-str">${esc(e.note)}</div>`:''}</div><button class="btn btn-sm btn-danger" onclick="deleteEvent(${e.id});document.getElementById('cal-modal').classList.remove('open');renderCalendar();">✕</button></div>`).join('');
+  document.getElementById('cal-modal').classList.add('open');
+}
+function renderEventsList(){
+  if(!D.events.length){document.getElementById('events-list-out').innerHTML='<div style="font-size:13px;color:var(--muted);padding:6px 0">Aucun événement ajouté pour l\'instant.</div>';return;}
+  const sorted=[...D.events].sort((a,b)=>a.date<b.date?-1:1);
+  document.getElementById('events-list-out').innerHTML=sorted.map(e=>{
+    const df=new Date(e.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+    return `<div class="event-list-item"><div class="event-dot" style="background:var(--${e.color});width:10px;height:10px;border-radius:50%;flex-shrink:0"></div><div class="event-info"><div class="event-title">${esc(e.title)}</div><div class="event-date-str">${df}${e.note?' · '+esc(e.note):''}</div></div><button class="btn btn-sm btn-danger" onclick="deleteEvent(${e.id})">✕</button></div>`;
+  }).join('');
+}
+
+/* ── SETTINGS ── */
+function saveSettings(){
+  D.settings={title:document.getElementById('s-title').value,date:document.getElementById('s-date').value,artist:document.getElementById('s-artist').value,genre:document.getElementById('s-genre').value,label:document.getElementById('s-label').value,desc:document.getElementById('s-desc').value};
+  if(D.settings.date){const d=new Date(D.settings.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});document.getElementById('site-sub').textContent='Sortie le '+d+(D.settings.genre?' · '+D.settings.genre:'');}
+  save();
+}
+function renderSettings(){
+  const s=D.settings;
+  ['title','date','artist','genre','label','desc'].forEach(k=>{const el=document.getElementById('s-'+k);if(el&&s[k])el.value=s[k];});
+  if(s.date){const d=new Date(s.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});document.getElementById('site-sub').textContent='Sortie le '+d+(s.genre?' · '+s.genre:'');}
+}
+
+/* ── SHARE ── */
+function openShare(){document.getElementById('share-code').textContent=btoa(unescape(encodeURIComponent(JSON.stringify(D))));document.getElementById('import-area').style.display='none';document.getElementById('share-modal').classList.add('open');}
+function closeModal(){document.getElementById('share-modal').classList.remove('open');}
+function copyShareCode(){navigator.clipboard.writeText(document.getElementById('share-code').textContent).then(()=>{const btn=event.target;btn.textContent='✓ Copié !';setTimeout(()=>btn.textContent='📋 Copier le code',2000);});}
+function openImport(){document.getElementById('import-area').style.display='block';}
+function importCode(){
+  try{
+    const parsed=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('import-code').value.trim()))));
+    if(parsed.tasks){
+      ['tasks','radios','pressLinks','qa','posts','grooverSends','distribTasks','events','idees'].forEach(k=>{if(parsed[k])D[k]=parsed[k];});
+      if(parsed.groover)D.groover=parsed.groover;
+      if(parsed.distrib)D.distrib=parsed.distrib;
+      if(parsed.settings)D.settings=parsed.settings;
+      if(parsed.quickNote)D.quickNote=parsed.quickNote;
+      if(parsed.pressChecklist)parsed.pressChecklist.forEach(sv=>{const it=D.pressChecklist.find(i=>i.id===sv.id);if(it)it.done=sv.done;});
+      if(parsed.distribChecklist)parsed.distribChecklist.forEach(sv=>{const it=D.distribChecklist.find(i=>i.id===sv.id);if(it)it.done=sv.done;});
+      save();renderAll();
+      document.getElementById('import-msg').style.display='inline';
+      setTimeout(()=>{document.getElementById('import-msg').style.display='none';closeModal();},1500);
+    }
+  }catch(e){alert('Code invalide, vérifie le texte collé.');}
+}
+
+function esc(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function renderAll(){
+  renderStats();renderTasks();renderRadios();renderPosts();
+  renderGrooverInfo();renderGrooverSends();
+  renderDistribInfo();renderDistribChecklist();renderDistribTasks();
+  renderPressChecklist();renderPressLinks();renderQA();renderIdees();
+  renderCalendar();renderSettings();
+  // Restore quick note
+  document.getElementById('quick-note').value=D.quickNote||'';
+}
+
+document.querySelectorAll('.modal-backdrop').forEach(m=>{m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});});
+load();renderAll();
+</script>
+</body>
+</html>
